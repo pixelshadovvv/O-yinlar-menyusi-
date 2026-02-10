@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mening Maktabim | Interaktiv + 3D UI + Baholash</title>
+
+<style>
+:root{
+  --bg: linear-gradient(135deg,#eef2ff,#f8fafc);
+  --text: #0f172a;
+  --card: rgba(255,255,255,0.75);
+  --border: rgba(255,255,255,0.4);
+  --primary: #2563eb;
+  --accent: #38bdf8;
+}
+body.dark{
+  --bg: linear-gradient(135deg,#020617,#0f172a);
+  --text: #e5e7eb;
+  --card: rgba(30,41,59,0.75);
+  --border: rgba(255,255,255,0.1);
+  --primary: #38bdf8;
+  --accent: #60a5fa;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Inter",sans-serif;}
+body{min-height:100vh;background:var(--bg);color:var(--text);transition:0.4s ease; perspective:1000px;}
+
+/* HEADER */
+header{
+  position:sticky; top:0; z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:16px 24px; background:var(--card); backdrop-filter: blur(16px);
+  border-bottom:1px solid var(--border);
+}
+header h1{ font-size:22px; color:var(--primary); }
+nav{display:flex; gap:20px;}
+nav a{text-decoration:none;color:var(--text);font-weight:500;position:relative;}
+nav a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--primary);transition:0.3s;}
+nav a:hover::after{width:100%;}
+
+.toggle-btn{
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  border:none;color:white;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600;
+}
+
+/* HERO */
+.hero{text-align:center;padding:60px 20px;}
+.hero h2{ font-size:clamp(28px,5vw,42px); margin-bottom:10px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
+.hero p{ max-width:600px;margin:auto; opacity:0.85; font-size:17px; }
+
+/* SECTION */
+.section{padding:40px 20px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:25px; max-width:1100px; margin:auto;}
+.card{
+  background:var(--card); border:1px solid var(--border); backdrop-filter:blur(18px);
+  padding:25px; border-radius:20px; box-shadow:0 15px 35px rgba(0,0,0,0.08);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+}
+.card:hover{
+  transform: rotateY(10deg) rotateX(5deg) translateY(-8px) scale(1.05);
+  box-shadow:0 35px 70px rgba(0,0,0,0.2);
+}
+.card h3{ margin-bottom:10px; font-size:20px;}
+.card p{ opacity:0.85; }
+
+/* ================= BAHOLASH ================= */
+.rating-section{
+  margin-top:50px; max-width:700px; margin-left:auto; margin-right:auto;
+  padding:30px; background:var(--card); border-radius:22px; backdrop-filter:blur(18px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.08);
+  text-align:center;
+}
+.stars{ display:flex; gap:10px; margin-bottom:15px; font-size:28px; cursor:pointer; justify-content:center; }
+.stars span:hover, .stars span.active{ color:gold; }
+#comment{ width:100%; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:15px; }
+#submitBtn{ background:var(--primary); color:white; padding:10px 16px; border:none; border-radius:999px; cursor:pointer; font-weight:600; }
+#averageRating{ font-weight:700; margin-bottom:15px; font-size:18px; }
+#reviews{ margin-top:30px; }
+.review-card{
+  background:rgba(255,255,255,0.8); border-radius:15px;
+  padding:15px; margin-bottom:15px; backdrop-filter:blur(12px);
+  border:1px solid var(--border);
+  display:flex; justify-content:space-between; align-items:center;
+  transition: transform 0.3s ease;
+}
+.review-card:hover{ transform: translateY(-5px) scale(1.02); }
+.review-card button{
+  background:red; color:white; border:none; border-radius:8px; padding:4px 8px; cursor:pointer;
+}
+
+/* ================= HUJJAT BO‘LIM ================= */
+#documentation{
+  margin-top:50px; max-width:900px; margin-left:auto;margin-right:auto;
+  padding:25px; background:var(--card); border-radius:22px; backdrop-filter:blur(18px);
+  box-shadow:0 20px 40px rgba(0,0,0,0.08); line-height:1.6;
+}
+#documentation h3{ margin-bottom:15px; color:var(--primary);}
+#documentation p, #documentation li{ margin-bottom:10px; }
+
+/* RESPONSIVE */
+@media(max-width:768px){ nav{display:none;} .stars{justify-content:center;} }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏫 Mening Maktabim</h1>
+<nav>
+  <a href="#">Bosh sahifa</a>
+  <a href="#">Maktab haqida</a>
+  <a href="#">O‘qituvchilar</a>
+  <a href="#">Yutuqlar</a>
+  <a href="#documentation">Sayt hujjati</a>
+</nav>
+<button class="toggle-btn" onclick="toggleMode()">🌙 / ☀️</button>
+</header>
+
+<section class="hero">
+  <h2>Kelajak bilimdan boshlanadi</h2>
+  <p>Maktabimiz platformasi orqali izoh qoldiring va baholash berishingiz mumkin.</p>
+</section>
+
+<section class="section">
+<div class="cards">
+  <div class="card"><h3>📚 Ta’lim</h3><p>Innovatsion metodlar va sifatli bilim.</p></div>
+  <div class="card"><h3>👩‍🏫 Ustozlar</h3><p>Ko‘p yillik tajribaga ega pedagoglar.</p></div>
+  <div class="card"><h3>🏆 Yutuqlar</h3><p>Olimpiada va tanlovlardagi yutuqlar.</p></div>
+</div>
+</section>
+
+<!-- ================= BAHOLASH ================= -->
+<section class="rating-section">
+  <h3>Saytni baholang</h3>
+  <div id="averageRating">O‘rtacha baho: 0 ⭐</div>
+  <div class="stars" id="starContainer">
+    <span data-value="1">★</span>
+    <span data-value="2">★</span>
+    <span data-value="3">★</span>
+    <span data-value="4">★</span>
+    <span data-value="5">★</span>
+  </div>
+  <input type="text" id="comment" placeholder="Izoh yozing..."/>
+  <button id="submitBtn">Yuborish</button>
+  <div id="reviews"></div>
+</section>
+
+<section id="documentation">
+  <h3>📄 Sayt hujjati</h3>
+  <p><strong>Loyiha nomi:</strong> Mening Maktabim</p>
+  <p><strong>Muallif:</strong> Azizbek</p>
+  <p><strong>Maqsad:</strong> Maktab faoliyatini raqamli tarzda yoritish.</p>
+  <p><strong>Kimlar uchun:</strong></p>
+  <ul>
+    <li>O‘quvchilar – ta’lim va yutuqlar bilan tanishish</li>
+    <li>O‘qituvchilar – maktab faoliyatini yoritish</li>
+    <li>Ota-onalar – ishonchli va rasmiy ma’lumot olish</li>
+    <li>Maktab ma’muriyati – maktab imijini oshirish</li>
+  </ul>
+  <p><strong>Texnologiyalar:</strong> HTML5, CSS3 (premium UI, 3D transition, glassmorphism), JavaScript (Light/Dark mode, baholash, izohlar), LocalStorage</p>
+  <p><strong>Sayt qaysi dasturda yaratilgan:</strong> Visual Studio Code (VS Code)</p>
+  <p><strong>Dasturlash tillari:</strong> HTML5, CSS3, JavaScript</p>
+  <p><strong>Asosiy imkoniyatlar:</strong></p>
+  <ul>
+    <li>Zamonaviy premium UI (gradient, hover, 3D card transition)</li>
+    <li>Light / Dark rejim</li>
+    <li>Responsive dizayn (mobil va kompyuter)</li>
+    <li>Baholash (1–5 yulduzcha) + izoh yozish</li>
+    <li>“Mening izohlarim” platformasi (LocalStorage)</li>
+  </ul>
+</section>
+
+<footer>© 2026 | Mening Maktabim — Premium Education</footer>
+
+<script>
+// LIGHT / DARK MODE
+function toggleMode(){document.body.classList.toggle("dark");}
+
+// STAR RATING + COMMENTS + AVERAGE + LocalStorage
+const stars = document.querySelectorAll('#starContainer span');
+const averageRatingDiv = document.getElementById('averageRating');
+let rating = 0;
+
+stars.forEach(star=>{
+  star.addEventListener('click', ()=>{
+    rating = parseInt(star.getAttribute('data-value'));
+    stars.forEach(s=>{
+      s.classList.remove('active');
+      if(parseInt(s.getAttribute('data-value'))<=rating){s.classList.add('active');}
+    });
+  });
+});
+
+const submitBtn = document.getElementById('submitBtn');
+const commentInput = document.getElementById('comment');
+const reviewsDiv = document.getElementById('reviews');
+
+let reviews = JSON.parse(localStorage.getItem('reviews')||'[]');
+reviews.forEach(addReviewToDOM);
+updateAverage();
+
+submitBtn.addEventListener('click', ()=>{
+  if(rating===0){alert("Iltimos, avval baho bering!"); return;}
+  const comment = commentInput.value.trim();
+  if(comment===''){alert("Izoh bo‘sh bo‘lishi mumkin emas!"); return;}
+  const review = {rating, comment, id:Date.now()};
+  reviews.push(review);
+  localStorage.setItem('reviews', JSON.stringify(reviews));
+  addReviewToDOM(review);
+  commentInput.value=''; rating=0;
+  stars.forEach(s=>s.classList.remove('active'));
+  updateAverage();
+});
+
+function addReviewToDOM(review){
+  const div = document.createElement('div');
+  div.classList.add('review-card');
+  div.setAttribute('data-id', review.id);
+  div.innerHTML = `<strong>⭐ ${review.rating} / 5</strong><p>${review.comment}</p>
+                   <button onclick="deleteReview(${review.id})">O‘chirish</button>`;
+  reviewsDiv.prepend(div);
+}
+
+function deleteReview(id){
+  reviews = reviews.filter(r=>r.id!==id);
+  localStorage.setItem('reviews', JSON.stringify(reviews));
+  const div = document.querySelector(`.review-card[data-id='${id}']`);
+  if(div) div.remove();
+  updateAverage();
+}
+
+function updateAverage(){
+  if(reviews.length===0){
+    averageRatingDiv.textContent="O‘rtacha baho: 0 ⭐";
+    return;
+  }
+  const sum = reviews.reduce((a,b)=>a+b.rating,0);
+  const avg = (sum/reviews.length).toFixed(1);
+  averageRatingDiv.textContent=`O‘rtacha baho: ${avg} ⭐`;
+}
+</script>
+
+</body>
+</html>
